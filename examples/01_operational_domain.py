@@ -1,8 +1,8 @@
-"""Build and round-trip an LS-UQ OperationalDomain document.
+"""Build and round-trip an LS-UQ UncertaintyQuantification document.
 
-Shows how to assemble ``Axes``, a convex-hull ``Boundary`` and empty
-``ExperimentPoints``, save the document as XML under the system temp
-directory, load it back, and print the resulting XML.
+Shows the document root, its ``Domains`` container and a
+``TypedOperationalDomain`` with axes and a convex-hull boundary. The document
+is saved as XML under the system temp directory, loaded back, and printed.
 
 Run from the repository root:
 
@@ -19,9 +19,11 @@ from pylsuq import (
     Axis,
     Boundary,
     ConvexHull,
-    ExperimentPoints,
-    OperationalDomain,
+    Domains,
     Point,
+    TypedOperationalDomain,
+    TypedOperationalDomainKind,
+    UncertaintyQuantification,
     load_xml,
     save_xml,
 )
@@ -39,20 +41,30 @@ boundary = Boundary(
         ]
     )
 )
-domain = OperationalDomain(
-    axes=axes,
-    boundary=boundary,
-    experiment_points=ExperimentPoints(point_sets=[]),
+domains = Domains()
+domains.add_typed_operational_domain(
+    TypedOperationalDomain(
+        id="OD1",
+        kind=TypedOperationalDomainKind.OPERATIONAL_DESIGN_DOMAIN,
+        name="operating envelope",
+        geometryKind="convex-hull",
+        axes=axes,
+        boundary=boundary,
+    )
 )
+document = UncertaintyQuantification(name="operational-domain", domains=domains)
 
-save_xml(path, domain)
+save_xml(path, document, validate="raise")
 loaded = load_xml(path)
 
-assert len(loaded.axes) == 2
-assert len(loaded.boundary.shape) == 4
+assert isinstance(loaded, UncertaintyQuantification)
+domain = loaded.domains.typed_operational_domains[0]
+assert [axis.name for axis in domain.axes] == ["mach", "alt"]
+assert len(domain.boundary.shape) == 4
 
 print(f"saved to: {path}")
-print(f"axes: {len(loaded.axes)}")
-print(f"boundary points: {len(loaded.boundary.shape)}")
+print(f"domains: {len(loaded.domains.typed_operational_domains)}")
+print(f"axes: {len(domain.axes)}")
+print(f"boundary points: {len(domain.boundary.shape)}")
 with open(path) as handle:
     print(handle.read())

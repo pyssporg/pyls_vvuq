@@ -1,9 +1,9 @@
-"""Convert a pyssp-vv Hull to an LS-UQ boundary and round-trip the document.
+"""Convert a pyssp-vv Hull to a document boundary and round-trip the document.
 
 Demonstrates the ``geometry`` binding: ``Hull.from_points`` builds a convex
 region with area, containment and signed-margin queries, ``to_pylsuq`` maps it
-to an LS-UQ ``ConvexHull``, and the wrapped ``OperationalDomain`` survives a
-save/load round-trip.
+to an LS-UQ ``ConvexHull``, and the enclosing document survives a save/load
+round-trip.
 
 Run from the repository root:
 
@@ -19,9 +19,11 @@ from pylsuq import (
     Axes,
     Axis,
     Boundary,
-    ExperimentPoints,
+    Domains,
     Hull,
-    OperationalDomain,
+    TypedOperationalDomain,
+    TypedOperationalDomainKind,
+    UncertaintyQuantification,
     load_xml,
     save_xml,
     to_pylsuq,
@@ -34,20 +36,28 @@ assert hull.area == 1.0
 assert hull.contains((0.5, 0.5))
 assert hull.signed_margin((0.5, 0.5)) == 0.5
 
-domain = OperationalDomain(
-    axes=Axes([Axis(name="x"), Axis(name="y")]),
-    boundary=Boundary(to_pylsuq(hull)),
-    experiment_points=ExperimentPoints(point_sets=[]),
+axes = Axes([Axis(name="x"), Axis(name="y")])
+boundary = Boundary(to_pylsuq(hull))
+domains = Domains()
+domains.add_typed_operational_domain(
+    TypedOperationalDomain(
+        id="OD1",
+        kind=TypedOperationalDomainKind.OPERATIONAL_DESIGN_DOMAIN,
+        axes=axes,
+        boundary=boundary,
+    )
 )
+document = UncertaintyQuantification(name="hull-binding", domains=domains)
 
-save_xml(path, domain)
+save_xml(path, document, validate="raise")
 loaded = load_xml(path)
-assert len(loaded.boundary.shape) == 4
+domain = loaded.domains.typed_operational_domains[0]
+assert len(domain.boundary.shape) == 4
 
 print(f"saved to: {path}")
 print(f"hull area: {hull.area}")
 print(f"contains (0.5, 0.5): {hull.contains((0.5, 0.5))}")
 print(f"signed margin: {hull.signed_margin((0.5, 0.5))}")
-print(f"boundary points after round-trip: {len(loaded.boundary.shape)}")
+print(f"boundary points after round-trip: {len(domain.boundary.shape)}")
 with open(path) as handle:
     print(handle.read())

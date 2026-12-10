@@ -1,6 +1,16 @@
 from dataclasses import dataclass, field, KW_ONLY
 from typing import ClassVar
-from itertools import batched, chain
+from itertools import chain
+
+try:
+    from itertools import batched
+except ImportError:  # Python < 3.12
+    from itertools import islice
+
+    def batched(iterable, n):
+        iterator = iter(iterable)
+        while chunk := tuple(islice(iterator, n)):
+            yield chunk
 from collections.abc import Iterable, Sequence
 import math
 
@@ -135,8 +145,12 @@ class Parameters(SSVElem):
 
 
 @dataclass
-class ParameterSet(SSVElem, ATopLevelMetaData, ABaseElement, is_document=True):
-    version: str = field(kw_only=True, default="1.0", metadata=xml_attr())
+class ParameterSet(SSVElem, ATopLevelMetaData, ABaseElement,
+                   is_document=True,
+                   schema="SystemStructureParameterValues.xsd"):
+    # Default None (not "1.0") so the schema-required version attribute is
+    # written even when auto_version() settles on "1.0".
+    version: str | None = field(kw_only=True, default=None, metadata=xml_attr())
     name: str = field(kw_only=True, metadata=xml_attr())
     parameters: Parameters
     units: Units | None = None
