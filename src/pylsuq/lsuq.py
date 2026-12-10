@@ -223,7 +223,7 @@ class Model(UQElem):
 
 
 @dataclass
-class ExperimentSetup(UQElem, ATopLevelMetaData):
+class ExperimentSetup(UQElem, ATopLevelMetaData, is_document=True):
     model: Model
     experiment_set: ExperimentSet
     name: str = field(metadata=xml_attr())
