@@ -34,18 +34,15 @@ pip install -e ".[dev]"      # includes pytest
 
 For use without the test dependencies, `pip install -e .` is enough.
 
-With hull geometry:
+With hull geometry (the extra pins the `pyssp-vv` 0.4.0 release wheel; it is
+not on PyPI yet):
 
 ```sh
 pip install -e ".[geometry]"
 ```
 
-`pyssp-vv` is not on PyPI yet. Install it from the pyssp_dev checkout first:
-
-```sh
-pip install -e ../pyssp_dev/repos/pyssp_vv
-pip install -e ".[geometry]"
-```
+Inside the pyssp_dev workspace, install pylsuq with `--no-deps` and use the
+editable `pyssp_vv` instead, so one provider stays in the venv.
 
 Plotting is optional too: `pip install -e ".[plotting]"` (Plotly) or
 `pip install -e ".[plotting-matplotlib]"` (Matplotlib). The base install stays

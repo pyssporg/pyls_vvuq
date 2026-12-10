@@ -5,8 +5,19 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pylsuq"
 version = "0.2.0"
+description = "Python binding for the LS-UQ uncertainty-quantification information model"
+readme = "README.md"
 authors = [{name = "Axel Matstoms", email = "axel.matstoms@saabgroup.com"}]
 requires-python = ">=3.11"
+keywords = ["ssp", "ls-uq", "uncertainty-quantification", "openscaling"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
 dependencies = [
     "lxml"
 ]
@@ -16,7 +27,9 @@ dev = [
     "pytest",
     "ruff>=0.6",
 ]
-geometry = ["pyssp-vv>=0.4.0"]
+geometry = [
+    "pyssp-vv @ https://github.com/pyssporg/pyssp_vv/releases/download/v0.4.0/pyssp_vv-0.4.0-py3-none-any.whl",
+]
 plotting = [
     "numpy>=1.24",
     "plotly>=5.0",
@@ -27,6 +40,9 @@ plotting-matplotlib = [
     "matplotlib>=3.7",
     "scipy>=1.10",
 ]
+
+[project.urls]
+Repository = "https://github.com/pyssporg/pyls_vvuq"
 
 [tool.setuptools.packages.find]
 where = ["src"]

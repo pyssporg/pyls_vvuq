@@ -51,6 +51,9 @@ from pylsuq.lsuq import (
 )
 
 
+__version__ = "0.2.0"
+
+
 # Lightweight wrappers for plotting functions, to avoid auto-import of plotly, numpy and scipy
 def add_domain_plot(*args, **kwargs):
     from .plotting import add_domain_plot as _add_domain_plot
