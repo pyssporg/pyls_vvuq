@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field, KW_ONLY
+from dataclasses import dataclass, field
 
 from lxml import etree as et
 
@@ -39,7 +39,7 @@ def main():
     print(outer.inner.result())
 
     inner = Inner(alternate="alt-value2", use_base=True)
-    outer2 = Outer(base="base-value2", inner=inner)
+    Outer(base="base-value2", inner=inner)
 
     print(inner.result())
 

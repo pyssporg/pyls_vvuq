@@ -9,7 +9,6 @@ from dataclasses import dataclass, field
 from typing import ClassVar, Optional, TypeAlias, Union
 
 import pytest
-from lxml import etree as et
 
 from pylsuq.domelem import DomElem, xml_attr, xml_metadata
 from pylsuq.errors import XmlMappingError

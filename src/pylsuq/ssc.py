@@ -1,9 +1,7 @@
 from dataclasses import dataclass, field, KW_ONLY
 from datetime import datetime
-from collections.abc import MutableSequence
 from typing import ClassVar
 
-from lxml import etree as et
 
 from pylsuq.domelem import DomElem, xml_metadata, xml_attr, register_namespace
 

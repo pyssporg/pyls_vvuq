@@ -1,9 +1,8 @@
-from abc import ABC
 from collections.abc import Callable
 from typing import Union, Any, Optional, ClassVar, Literal, get_args, get_origin
 import types
 import warnings
-from dataclasses import dataclass, field, fields, MISSING, InitVar
+from dataclasses import dataclass, fields, MISSING
 from importlib.resources import files as resource_files
 from operator import attrgetter
 from pathlib import Path

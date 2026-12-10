@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field, KW_ONLY
+from dataclasses import dataclass, field
 from typing import ClassVar
 from itertools import chain
 
@@ -14,10 +14,9 @@ except ImportError:  # Python < 3.12
 from collections.abc import Iterable, Sequence
 import math
 
-from lxml import etree as et
 
-from pylsuq.domelem import DomElem, xml_metadata, xml_attr, register_namespace
-from pylsuq.ssc import ATopLevelMetaData, ABaseElement, Units, Dimension, GDimensions, SSC_NS
+from pylsuq.domelem import DomElem, xml_attr, register_namespace
+from pylsuq.ssc import ATopLevelMetaData, ABaseElement, Units, Dimension, GDimensions
 
 SSV_NS = "http://ssp-standard.org/SSP1/SystemStructureParameterValues"
 register_namespace("ssv", SSV_NS)
