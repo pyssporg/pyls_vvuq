@@ -1,6 +1,16 @@
 from dataclasses import dataclass, field, KW_ONLY
 from typing import ClassVar
-from itertools import batched, chain
+from itertools import chain
+
+try:
+    from itertools import batched
+except ImportError:  # Python < 3.12
+    from itertools import islice
+
+    def batched(iterable, n):
+        iterator = iter(iterable)
+        while chunk := tuple(islice(iterator, n)):
+            yield chunk
 from collections.abc import Iterable, Sequence
 import math
 

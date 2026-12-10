@@ -1,6 +1,6 @@
 [project]
 name = "pylsuq"
-version = "0.1.0"
+version = "0.2.0"
 authors = [{name = "Axel Matstoms", email = "axel.matstoms@saabgroup.com"}]
 dependencies = [
     "lxml"
@@ -10,6 +10,7 @@ dependencies = [
 dev = [
     "pytest"
 ]
+geometry = ["pyssp-vv>=0.4.0"]
 plotting = [
     "numpy>=1.24",
     "plotly>=5.0",
@@ -25,5 +26,5 @@ plotting-matplotlib = [
 pylsuq = ["schema/*.xsd", "schema/*.png"]
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
-

@@ -138,11 +138,9 @@ def _next_domain_color(fig) -> str:
     color_index = getattr(fig, "_pylsuq_domain_color_index", 0)
     fig._pylsuq_domain_color_index = color_index + 1
     if not _is_plotly_figure(fig):
-        colorway = [
-            item["color"]
-            for item in fig._get_lines._cycler_items
-            if "color" in item
-        ]
+        from matplotlib import rcParams
+
+        colorway = list(rcParams["axes.prop_cycle"].by_key().get("color", ()))
         if not colorway:
             colorway = ["#1f77b4"]
         return colorway[color_index % len(colorway)]
