@@ -23,7 +23,7 @@ jobs:
         # The tag check imports pylsuq.__version__, so source/pyproject drift
         # fails the release instead of shipping a mismatched wheel.
         run: |
-          python -m pip install --upgrade pip build
+          python -m pip install --upgrade pip build lxml
 
       - name: Build wheel and sdist
         run: python -m build --wheel --sdist
