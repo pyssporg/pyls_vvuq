@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pylsuq"
-version = "0.2.0"
+version = "0.2.1"
 description = "Python binding for the LS-UQ uncertainty-quantification information model"
 readme = "README.md"
 authors = [{name = "Axel Matstoms", email = "axel.matstoms@saabgroup.com"}]

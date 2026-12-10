@@ -339,7 +339,7 @@ def load_xml(path: str | Path, validate: ValidateMode = "off"):
     tree = et.parse(path)
     root = tree.getroot()
 
-    cls = _doctype_registry[root.tag]
+    cls = _doctype_registry[et.QName(root)]
     _validate_document(tree, cls, str(path), validate)
 
     obj = cls.from_xml(root)

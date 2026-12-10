@@ -490,7 +490,7 @@ class ExperimentPoints(UQElem, MutableSequence):
 
 
 @dataclass
-class OperationalDomain(UQElem):
+class OperationalDomain(UQElem, is_document=True):
     axes: Axes
     boundary: Boundary
     experiment_points: ExperimentPoints | None = None

@@ -9,6 +9,7 @@ import pytest
 from lxml import etree as et
 
 from pylsuq.domelem import DomElem, xml_attr, load_xml, save_xml
+from pylsuq import Axis, Axes, Boundary, ConvexHull, ExperimentPoints, OperationalDomain, Point
 
 
 @dataclass
@@ -118,3 +119,20 @@ class TestRoundTrip:
         reloaded = load_xml(path)
         assert reloaded.pet == Dog("Rex", favorite_food="Steak")
         assert len(reloaded.children) == 3
+
+
+def test_namespaced_document_round_trip(tmp_path):
+    doc = OperationalDomain(
+        axes=Axes([Axis(name="x", unit="m"), Axis(name="y", unit="m")]),
+        boundary=Boundary(
+            ConvexHull(
+                points=[Point([0.0, 0.0]), Point([1.0, 0.0]), Point([0.0, 1.0])]
+            )
+        ),
+        experiment_points=ExperimentPoints(point_sets=[]),
+    )
+    path = tmp_path / "domain.xml"
+    save_xml(path, doc)
+    loaded = load_xml(path)
+    assert isinstance(loaded, OperationalDomain)
+    assert [axis.name for axis in loaded.axes] == ["x", "y"]
