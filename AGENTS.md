@@ -1,8 +1,9 @@
 # AGENTS.md - pylsuq
 
 ## Workflow
-- **Installation**: `pip install -e .` (add `.[dev]` for test dependencies)
-- **Testing**: Run `pytest` (uses the project's venv). Test suite lives in `tests/` and covers the core XML ↔ dataclass layer (`domelem.py`): `test_deserialization.py` (`from_xml`), `test_serialization.py` (`to_xml`) and `test_io.py` (`load_xml`/`save_xml`). Examples in `examples/` can be used for further manual verification.
+- **Installation**: `pip install -e .` (add `.[dev,geometry]` to run the full test suite; `.[dev]` alone omits the `pyssp_vv` import in `tests/test_geometry.py`, so collection fails).
+- **Testing**: Run `python -m pytest` (uses the project's venv). The full suite needs the `geometry` extra; plotting tests skip without their extras. Test suite lives in `tests/` and covers the core XML ↔ dataclass layer (`domelem.py`): `test_deserialization.py` (`from_xml`), `test_serialization.py` (`to_xml`) and `test_io.py` (`load_xml`/`save_xml`). Examples in `examples/` can be used for further manual verification.
+- **Lint**: `ruff check src tests` (same command CI runs in `.github/workflows/tests.yml`).
 
 ## Core Logic: XML ↔ Python
 - **`DomElem`**: Base class for any dataclass intended to map to an XML element.

@@ -16,11 +16,11 @@ The package has four parts:
 
 ## Requirements
 
-- Python 3.11 is the tested version. The LS-UQ mapping uses 3.10+ language
-  features.
+- Python 3.11+ (`requires-python >=3.11`); CI tests 3.11 and 3.12.
 - `lxml` (installed automatically).
 - `pyssp-vv >= 0.4.0` only for the `geometry` extra.
-- `numpy`/`plotly` or `numpy`/`matplotlib` only for the plotting extras.
+- `numpy`, `scipy` and either `plotly` or `matplotlib` only for the plotting
+  extras.
 
 ## Install
 
@@ -29,7 +29,7 @@ From a checkout:
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-pip install -e ".[dev]"      # includes pytest
+pip install -e ".[dev]"      # pytest + ruff; add geometry to run the full suite
 ```
 
 For use without the test dependencies, `pip install -e .` is enough.
@@ -106,6 +106,12 @@ python examples/02_hull_binding.py
 python examples/03_custom_xml_mapping.py
 python examples/04_uq_experiment.py
 ```
+
+The remaining scripts are model-specific helpers: `spec_of_*.py` write sample
+XML to `examples/output/` (base install), while `load_and_plot_L90LS.py` and
+`plot_domains.py` render domains and need a `plotting` extra. Some of the
+`spec_of_*.py` roots are not registered documents, so `load_xml` cannot reload
+their output.
 
 ## Model map
 
@@ -184,12 +190,27 @@ See `examples/03_custom_xml_mapping.py` for the complete custom document.
 ## Testing
 
 ```sh
-pip install -e ".[dev]"
+pip install -e ".[dev,geometry]"   # pytest, ruff and the geometry binding
 python -m pytest
 ```
 
+The full suite needs the `geometry` extra because `tests/test_geometry.py`
+imports `pyssp_vv.region` at module load, so with `.[dev]` alone collection
+fails; this matches the CI install. Plotting tests skip cleanly when their
+extra is not installed.
+
 `tests/test_documents.py` covers the UQ document round-trips;
-`tests/test_geometry.py` covers the geometry binding and needs the `geometry`
-extra. Plotting tests skip when their extra is not installed. `pyproject.toml`
-puts `src/` on the test path, so the suite runs from the checkout without an
+`tests/test_geometry.py` covers the geometry binding. `pyproject.toml` puts
+`src/` on the test path, so the suite runs from the checkout without an
 install.
+
+## Development
+
+```sh
+ruff check src tests                 # same command CI runs
+python -m pytest -m "not slow"
+```
+
+CI (`.github/workflows/tests.yml`) runs ruff and the non-slow tests on Python
+3.11 and 3.12. `wheels.yml` builds the wheel and sdist, verifies the bundled
+schemas, and smoke-tests the installed wheel.
